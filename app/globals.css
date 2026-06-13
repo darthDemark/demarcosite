@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --shell-pad: 1.25rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    /* Reserve room for the persistent player at the bottom */
+    padding-bottom: 6.5rem;
+  }
+
+  ::selection {
+    @apply bg-ink text-inverse;
+  }
+
+  /* Thin, monochrome scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #b5b5b5 transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: #d6d6d6;
+    border-radius: 999px;
+  }
+}
+
+@layer components {
+  .shell {
+    @apply mx-auto w-full max-w-shell px-5 sm:px-8;
+  }
+
+  .display-type {
+    @apply font-display uppercase tracking-tight;
+  }
+
+  .eyebrow {
+    @apply font-condensed text-xs uppercase tracking-[0.35em] text-gray-medium;
+  }
+
+  /* Pill buttons — fully rounded, black bg, white text, uppercase. */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-7 py-3
+      font-condensed text-sm font-semibold uppercase tracking-[0.18em]
+      transition-all duration-300 ease-smooth;
+  }
+  .btn-primary {
+    @apply btn bg-ink text-inverse hover:scale-[1.03] hover:shadow-pill;
+  }
+  .btn-secondary {
+    @apply btn border border-ink bg-transparent text-ink hover:scale-[1.03] hover:bg-ink hover:text-inverse;
+  }
+  .btn-ghost {
+    @apply btn bg-surface text-ink hover:scale-[1.03] hover:bg-gray-light;
+  }
+  .btn-sm {
+    @apply px-5 py-2 text-xs tracking-[0.16em];
+  }
+
+  .card-hover {
+    @apply transition-transform duration-500 ease-smooth hover:scale-[1.02];
+  }
+
+  .hairline {
+    @apply border-t border-ink/10;
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  .marquee-mask {
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 8%,
+      black 92%,
+      transparent
+    );
+  }
+}
